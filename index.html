@@ -1,612 +1,482 @@
 <!DOCTYPE html>
-<html lang="tr">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Paperly ♡</title>
-<style>
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
 
-:root {
-  --cream:#faf6ef;
-  --pink:#f2d9dc;
-  --dark:#554747;
-  --muted:#9b8985;
-  --white:#fffdf9;
-}
+<html lang="tr">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
+<title>Paperly ♡</title>
+
+<style>
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:wght@500;600&display=swap');
+
 *{box-sizing:border-box}
-body{
-  margin:0;
-  background:var(--cream);
-  color:var(--dark);
-  font-family:'DM Sans',sans-serif;
-}
+
+body{margin:0;background:#faf6ef;color:#554747;font-family:'DM Sans',sans-serif}
+
 button,input,textarea{font:inherit}
+
 button{cursor:pointer}
-header{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  padding:24px 7%;
-}
-.logo{
-  font-family:'Playfair Display',serif;
-  font-size:30px;
-  letter-spacing:-1px;
-}
+
+header{padding:22px 7%;display:flex;justify-content:space-between;align-items:center}
+
+.logo{font:30px 'Playfair Display';letter-spacing:-1px}
+
 .logo span{color:#c98f9b}
-.header-note{font-size:12px;color:var(--muted)}
-main{max-width:1050px;margin:auto;padding:30px 7% 70px}
-h1{
-  font-family:'Playfair Display',serif;
-  font-size:clamp(32px,6vw,48px);
-  font-weight:500;
-  margin:15px 0 8px;
-}
-.subtitle{color:var(--muted);font-size:14px}
-.section-title{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  margin:45px 0 22px;
-}
-.section-title h2{
-  font-family:'Playfair Display',serif;
-  font-size:24px;
-  font-weight:500;
-  margin:0;
-}
-.primary{
-  border:0;
-  background:#d9aab1;
-  color:white;
-  padding:12px 19px;
-  border-radius:25px;
-  font-weight:600;
-}
-.primary:hover{background:#c88f99}
-.shelf{
-  display:grid;
-  grid-template-columns:repeat(auto-fill,minmax(155px,1fr));
-  gap:25px;
-}
-.book-card{
-  text-align:center;
-  cursor:pointer;
-}
-.book-cover{
-  height:215px;
-  border-radius:5px 13px 13px 5px;
-  box-shadow:5px 7px 15px #59423b22,inset 5px 0 7px #ffffff55;
-  display:flex;
-  flex-direction:column;
-  justify-content:center;
-  align-items:center;
-  padding:15px;
-  border-left:7px solid #00000012;
-  transition:.2s;
-}
-.book-card:hover .book-cover{transform:translateY(-5px)}
-.book-cover strong{
-  font-family:'Playfair Display',serif;
-  font-size:22px;
-  font-weight:500;
-}
-.book-cover small{margin-top:12px;font-size:10px;opacity:.7}
-.book-name{margin-top:12px;font-size:13px;font-weight:600}
-.empty{
-  grid-column:1/-1;
-  text-align:center;
-  padding:50px 15px;
-  border:1px dashed #d9c9c1;
-  border-radius:18px;
-  color:var(--muted);
-  line-height:1.8;
-}
-.modal{
-  position:fixed;
-  inset:0;
-  background:#30252288;
-  display:none;
-  align-items:center;
-  justify-content:center;
-  padding:18px;
-  z-index:10;
-}
-.modal.show{display:flex}
-.modal-box{
-  width:min(420px,100%);
-  background:var(--white);
-  padding:27px;
-  border-radius:20px;
-}
-.modal-box h2{
-  font-family:'Playfair Display',serif;
-  font-weight:500;
-  margin-top:0;
-}
-.modal-box input{
-  width:100%;
-  padding:13px;
-  border:1px solid #e5d8d1;
-  border-radius:10px;
-  margin:8px 0 16px;
-  background:white;
-  color:var(--dark);
-}
-.colors{display:flex;gap:12px;margin:10px 0 22px}
-.color-choice{
-  width:35px;height:35px;border-radius:50%;
-  border:3px solid white;outline:1px solid #ddd;
-}
-.modal-actions{display:flex;justify-content:flex-end;gap:10px}
-.secondary{
-  border:0;background:#eee6df;color:var(--dark);
-  padding:12px 17px;border-radius:25px;
-}
+
+.note{font-size:11px;color:#a28f89}
+
+main{max-width:1000px;margin:auto;padding:25px 7% 60px}
+
+h1,h2{font-family:'Playfair Display';font-weight:500}
+
+h1{font-size:42px;margin:20px 0 5px}
+
+.sub{color:#a28f89;font-size:14px}
+
+.section{display:flex;justify-content:space-between;align-items:center;margin:40px 0 20px}
+
+.section h2{font-size:25px}
+
+.primary{border:0;background:#d9aab1;color:white;padding:12px 18px;border-radius:25px}
+
+.secondary{border:0;background:#eee5df;padding:11px 16px;border-radius:20px;color:#554747}
+
+.shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:25px}
+
+.book{text-align:center;cursor:pointer}
+
+.cover{height:210px;border-radius:5px 13px 13px 5px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:15px;border-left:7px solid #0001;box-shadow:5px 7px 15px #59423b22;transition:.2s}
+
+.book:hover .cover{transform:translateY(-5px)}
+
+.cover strong{font:22px 'Playfair Display';overflow-wrap:anywhere}
+
+.cover small{margin-top:12px;font-size:10px}
+
+.bookname{margin-top:12px;font-size:13px}
+
+.empty{grid-column:1/-1;text-align:center;padding:45px;border:1px dashed #d9c9c1;border-radius:15px;color:#a28f89}
+
 #reader{display:none}
-#reader.active{display:block}
-#shelfView.hidden{display:none}
-.back{
-  border:0;background:transparent;color:var(--muted);
-  padding:10px 0;font-size:14px;
-}
-.page{
-  background:#fffdf8;
-  min-height:480px;
-  max-width:700px;
-  margin:20px auto;
-  padding:35px;
-  border-radius:5px 16px 16px 5px;
-  box-shadow:0 8px 30px #59423b12;
-  border-left:5px solid #eee4d9;
-}
-.page input,.page textarea{
-  width:100%;border:0;outline:0;background:transparent;color:var(--dark);
-}
-.page-title{
-  font-family:'Playfair Display',serif;
-  font-size:28px;margin:10px 0 20px;
-}
-.page textarea{
-  min-height:180px;resize:vertical;line-height:1.8;
-}
-.page-footer{
-  display:flex;justify-content:space-between;align-items:center;
-  margin-top:25px;color:var(--muted);font-size:12px;
-}
-.page-actions{
-  display:flex;gap:10px;justify-content:center;align-items:center;
-  margin:18px auto;
-}
-.page-actions button{
-  border:0;background:#eee4dc;padding:10px 16px;
-  border-radius:20px;color:var(--dark);
-}
-#photoPreview{max-width:100%;max-height:220px;display:none;margin:15px auto;border-radius:8px}
-#musicPlayer{width:100%;margin-top:12px;display:none}
-.stickers{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
-.stickers button{border:0;background:#f7ece8;border-radius:10px;padding:8px}
-@media(max-width:500px){
-  header{padding:18px 6%}
-  main{padding:20px 6% 50px}
-  .page{padding:22px;min-height:420px}
-}
+
+.back{border:0;background:none;color:#a28f89;padding:10px 0}
+
+.paper{max-width:700px;margin:15px auto;background:#fffdf8;min-height:520px;padding:25px;border-radius:5px 15px 15px 5px;border-left:5px solid #eee4d9;box-shadow:0 8px 30px #59423b12}
+
+.paper input,.paper textarea{width:100%;border:0;outline:0;background:transparent;color:#554747}
+
+#pageTitle{font:28px 'Playfair Display';margin:10px 0 20px}
+
+#pageText{min-height:100px;resize:vertical;line-height:1.8}
+
+.photo-stage{position:relative;width:100%;height:290px;background:#f8f1e9;border:1px dashed #dfcec4;border-radius:12px;overflow:hidden;touch-action:none;margin:15px 0}
+
+#photoPreview{display:none;position:absolute;max-width:75%;max-height:75%;left:50%;top:50%;transform:translate(-50%,-50%);object-fit:contain;cursor:grab;touch-action:none;box-shadow:0 4px 12px #0002}
+
+#photoPreview.polaroid{background:white;padding:9px 9px 28px}
+
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+
+.tools button{border:0;border-radius:18px;background:#f2e4df;padding:9px 12px;color:#554747}
+
+.upload{display:inline-block;background:#f2e4df;border-radius:20px;padding:10px 14px;font-size:13px;cursor:pointer}
+
+.upload input{display:none}
+
+.spotify{margin-top:20px;padding:15px;background:#f5eee8;border-radius:14px}
+
+.spotify input{width:100%;padding:12px;border:1px solid #dfcec4;border-radius:10px;margin:10px 0}
+
+#spotifyPlayer{width:100%;height:152px;border:0;border-radius:12px;margin-top:10px}
+
+.pages{display:flex;gap:15px;justify-content:center;align-items:center;margin:20px}
+
+.pages button{border:0;background:#eee4dc;padding:10px 15px;border-radius:20px}
+
+.modal{display:none;position:fixed;inset:0;background:#30252288;align-items:center;justify-content:center;padding:18px;z-index:5}
+
+.modal.show{display:flex}
+
+.modalbox{background:#fffdf9;padding:25px;border-radius:20px;width:min(420px,100%)}
+
+.modalbox input{width:100%;padding:12px;border:1px solid #e5d8d1;border-radius:10px;margin:10px 0}
+
+.colors{display:flex;gap:12px;margin:15px 0}
+
+.colors button{width:35px;height:35px;border:0;border-radius:50%}
+
+@media(max-width:500px){main{padding:20px 6%}h1{font-size:34px}.paper{padding:18px}.photo-stage{height:250px}}
+
 </style>
+
 </head>
+
 <body>
+
 <header>
-  <div class="logo">paperly<span>♡</span></div>
-  <div class="header-note">küçük anılar, kocaman hikâyeler</div>
+
+<div class="logo">paperly<span>♡</span></div>
+
+<div class="note">küçük anılar, kocaman hikâyeler</div>
+
 </header>
 
 <main>
-  <section id="shelfView">
-    <h1>Senin kitaplığın.</h1>
-    <p class="subtitle">Anılarını biriktireceğin küçük bir dünya.</p>
-    <div class="section-title">
-      <h2>Kitaplarım</h2>
-      <button class="primary" onclick="openCreate()">+ Yeni kitap</button>
-    </div>
-    <div class="shelf" id="shelf"></div>
-  </section>
 
-  <section id="reader">
-    <button class="back" onclick="goHome()">← Kitaplığıma dön</button>
-    <div class="section-title">
-      <h2 id="readerName">Kitabım</h2>
-      <button class="primary" onclick="addPage()">+ Sayfa ekle</button>
-    </div>
-    <div class="page">
-      <input id="pageTitle" class="page-title" placeholder="Bu sayfaya bir başlık yaz...">
-      <textarea id="pageText" placeholder="Aklından geçenleri, anılarını buraya yaz..."></textarea>
-      <img id="photoPreview" alt="Sayfa fotoğrafı">
-      <div class="stickers">
-        <button onclick="insertSticker('♡')">♡</button>
-        <button onclick="insertSticker('✿')">✿</button>
-        <button onclick="insertSticker('୨୧')">୨୧</button>
-        <button onclick="insertSticker('☁')">☁</button>
-        <button onclick="insertSticker('☆')">☆</button>
-      </div>
-      <div class="page-footer">
-        <label>📷 Fotoğraf ekle <input type="file" accept="image/*" id="photoInput" hidden></label>
-        <label>♫ Müzik ekle <input type="file" accept="audio/*" id="musicInput" hidden></label>
-      </div>
-      <audio id="musicPlayer" controls></audio>
-    </div>
-    <div class="page-actions">
-      <button onclick="previousPage()">← Önceki</button>
-      <span id="pageCount">1 / 1</span>
-      <button onclick="nextPage()">Sonraki →</button>
-    </div>
-  </section>
-</main><div class="modal" id="createModal">
+<section id="shelfView">
 
-  <div class="modal-box">
+<h1>Senin kitaplığın.</h1>
 
-    <h2>Yeni bir kitap ♡</h2>
+<p class="sub">Anılarını biriktireceğin küçük bir dünya.</p>
 
-    <label>Kitabının adı</label>
+<div class="section">
 
-    <input id="newBookName" placeholder="Örn. Benim anılarım">
+<h2>Kitaplarım</h2>
 
-    <label>Kapak rengini seç</label>
+<button class="primary" onclick="openCreate()">+ Yeni kitap</button>
 
-    <div class="colors">
+</div>
 
-      <button class="color-choice" style="background:#e9c5c9" onclick="chooseColor('#e9c5c9')"></button>
+<div class="shelf" id="shelf"></div>
 
-      <button class="color-choice" style="background:#d9cbb8" onclick="chooseColor('#d9cbb8')"></button>
+</section>
 
-      <button class="color-choice" style="background:#c9d8cc" onclick="chooseColor('#c9d8cc')"></button>
+<section id="reader">
 
-      <button class="color-choice" style="background:#cbd3e5" onclick="chooseColor('#cbd3e5')"></button>
+<button class="back" onclick="goHome()">← Kitaplığıma dön</button>
 
-      <button class="color-choice" style="background:#e8d8b9" onclick="chooseColor('#e8d8b9')"></button>
+<div class="section">
 
-    </div>
+<h2 id="readerName">Kitabım</h2>
 
-    <div class="modal-actions">
+<button class="primary" onclick="addPage()">+ Sayfa ekle</button>
 
-      <button class="secondary" onclick="closeCreate()">Vazgeç</button>
+</div>
 
-      <button class="primary" onclick="createBook()">Kitabımı oluştur</button>
+<div class="paper">
 
-    </div>
+<input id="pageTitle" placeholder="Bu sayfaya bir başlık yaz...">
 
-  </div>
+<textarea id="pageText" placeholder="Anılarını buraya yaz..."></textarea>
+
+<div class="photo-stage" id="photoStage">
+
+<img id="photoPreview" alt="Fotoğraf">
+
+</div>
+
+<div class="tools">
+
+<label class="upload">＋ Fotoğraf ekle<input id="photoInput" type="file" accept="image/*"></label>
+
+<button onclick="changeSize(1.15)">＋ Büyüt</button>
+
+<button onclick="changeSize(.87)">－ Küçült</button>
+
+<button onclick="rotatePhoto()">↻ Döndür</button>
+
+<button onclick="togglePolaroid()">♡ Polaroid</button>
+
+<button onclick="removePhoto()">Fotoğrafı sil</button>
+
+</div>
+
+<div class="spotify">
+
+<strong>♫ Bu sayfanın müziği</strong>
+
+<p class="sub">Spotify'dan şarkı bağlantını kopyalayıp buraya yapıştır.</p>
+
+<input id="spotifyUrl" placeholder="Spotify şarkı bağlantısı">
+
+<button class="primary" onclick="addSpotify()">Şarkıyı ekle ♡</button>
+
+<iframe id="spotifyPlayer" style="display:none" allow="autoplay;clipboard-write;encrypted-media;fullscreen;picture-in-picture"></iframe>
+
+</div>
+
+</div>
+
+<div class="pages">
+
+<button onclick="previousPage()">← Önceki</button>
+
+<span id="pageCount">1 / 1</span>
+
+<button onclick="nextPage()">Sonraki →</button>
+
+</div>
+
+</section>
+
+</main>
+
+<div class="modal" id="createModal">
+
+<div class="modalbox">
+
+<h2>Yeni bir kitap ♡</h2>
+
+<label>Kitabının adı</label>
+
+<input id="newBookName" placeholder="Örn. Benim anılarım">
+
+<p>Kapak rengini seç</p>
+
+<div class="colors">
+
+<button style="background:#e9c5c9" onclick="selectedColor='#e9c5c9'"></button>
+
+<button style="background:#d9cbb8" onclick="selectedColor='#d9cbb8'"></button>
+
+<button style="background:#c9d8cc" onclick="selectedColor='#c9d8cc'"></button>
+
+<button style="background:#cbd3e5" onclick="selectedColor='#cbd3e5'"></button>
+
+<button style="background:#e8d8b9" onclick="selectedColor='#e8d8b9'"></button>
+
+</div>
+
+<button class="secondary" onclick="closeCreate()">Vazgeç</button>
+
+<button class="primary" onclick="createBook()">Kitabımı oluştur</button>
+
+</div>
 
 </div>
 
 <script>
 
-let books = JSON.parse(localStorage.getItem('paperlyBooks') || '[]');
+let books=JSON.parse(localStorage.getItem('paperlyBooks')||'[]');
 
-let currentBook = null;
+let currentBook=null,currentPage=0,selectedColor='#e9c5c9';
 
-let currentPage = 0;
+let photoX=50,photoY=50,photoScale=1,photoRotation=0,dragging=false;
 
-let selectedColor = '#e9c5c9';
+let startX=0,startY=0;
 
 function saveBooks(){
 
-  localStorage.setItem('paperlyBooks',JSON.stringify(books));
+try{localStorage.setItem('paperlyBooks',JSON.stringify(books));}
+
+catch(e){alert('Depolama alanı doldu. Daha küçük fotoğraflar deneyebilirsin.');}
 
 }
 
-function openCreate(){
+function openCreate(){document.getElementById('createModal').classList.add('show')}
 
-  document.getElementById('createModal').classList.add('show');
-
-  document.getElementById('newBookName').focus();
-
-}
-
-function closeCreate(){
-
-  document.getElementById('createModal').classList.remove('show');
-
-}
-
-function chooseColor(color){
-
-  selectedColor=color;
-
-  document.querySelectorAll('.color-choice').forEach(button=>{
-
-    button.style.transform='scale(1)';
-
-  });
-
-  event.currentTarget.style.transform='scale(1.2)';
-
-}
+function closeCreate(){document.getElementById('createModal').classList.remove('show')}
 
 function createBook(){
 
-  const name=document.getElementById('newBookName').value.trim();
+let name=document.getElementById('newBookName').value.trim();
 
-  if(!name){
+if(!name)return alert('Kitabına bir isim ver ♡');
 
-    alert('Önce kitabına bir isim ver! ♡');
+books.push({id:Date.now(),name,color:selectedColor,pages:[newPage()]});
 
-    return;
-
-  }
-
-  books.push({
-
-    id:Date.now(),
-
-    name:name,
-
-    color:selectedColor,
-
-    pages:[{title:'İlk sayfam',text:'',photo:'',music:''}]
-
-  });
-
-  saveBooks();
-
-  document.getElementById('newBookName').value='';
-
-  closeCreate();
-
-  renderShelf();
+saveBooks();closeCreate();document.getElementById('newBookName').value='';renderShelf();
 
 }
 
+function newPage(){return {title:'İlk sayfam',text:'',photo:'',spotify:'',photoX:50,photoY:50,photoScale:1,photoRotation:0,polaroid:false}}
+
 function renderShelf(){
 
-  const shelf=document.getElementById('shelf');
+let shelf=document.getElementById('shelf');shelf.innerHTML='';
 
-  shelf.innerHTML='';
+if(!books.length){shelf.innerHTML='<div class="empty">Henüz burada bir kitap yok. ♡<br>İlk anı kitabını oluştur!</div>';return}
 
-  if(books.length===0){
+books.forEach(b=>{
 
-    shelf.innerHTML='<div class="empty">Henüz burada bir kitap yok. ♡<br>İlk anı kitabını oluştur!</div>';
+let card=document.createElement('div');card.className='book';
 
-    return;
+let cover=document.createElement('div');cover.className='cover';cover.style.background=b.color;
 
-  }
+let title=document.createElement('strong');title.textContent=b.name;
 
-  books.forEach(book=>{
+let small=document.createElement('small');small.textContent='MY LITTLE MEMORIES';
 
-    const card=document.createElement('div');
+cover.append(title,small);
 
-    card.className='book-card';
+let name=document.createElement('div');name.className='bookname';name.textContent=b.name;
 
-    card.innerHTML=`
+card.append(cover,name);card.onclick=()=>openBook(b.id);shelf.append(card);
 
-      <div class="book-cover" style="background:${book.color}">
-
-        <strong></strong><small>MY LITTLE MEMORIES</small>
-
-      </div>
-
-      <div class="book-name"></div>`;
-
-    card.querySelector('strong').textContent=book.name;
-
-    card.querySelector('.book-name').textContent=book.name;
-
-    card.onclick=()=>openBook(book.id);
-
-    shelf.appendChild(card);
-
-  });
+});
 
 }
 
 function openBook(id){
 
-  currentBook=books.find(book=>book.id===id);
+currentBook=books.find(b=>b.id===id);currentPage=0;
 
-  currentPage=0;
+document.getElementById('shelfView').style.display='none';
 
-  document.getElementById('shelfView').classList.add('hidden');
+document.getElementById('reader').style.display='block';
 
-  document.getElementById('reader').classList.add('active');
-
-  document.getElementById('readerName').textContent=currentBook.name;
-
-  showPage();
+document.getElementById('readerName').textContent=currentBook.name;showPage();
 
 }
 
-function goHome(){
-
-  saveCurrentPage();
-
-  document.getElementById('reader').classList.remove('active');
-
-  document.getElementById('shelfView').classList.remove('hidden');
-
-  renderShelf();
-
-}
+function goHome(){saveCurrentPage();document.getElementById('reader').style.display='none';document.getElementById('shelfView').style.display='block';renderShelf()}
 
 function saveCurrentPage(){
 
-  if(!currentBook)return;
+if(!currentBook)return;
 
-  const page=currentBook.pages[currentPage];
+let p=currentBook.pages[currentPage];
 
-  page.title=document.getElementById('pageTitle').value;
+p.title=document.getElementById('pageTitle').value;
 
-  page.text=document.getElementById('pageText').value;
+p.text=document.getElementById('pageText').value;
 
-  saveBooks();
+p.photoX=photoX;p.photoY=photoY;p.photoScale=photoScale;p.photoRotation=photoRotation;
+
+p.polaroid=document.getElementById('photoPreview').classList.contains('polaroid');
+
+saveBooks();
 
 }
 
 function showPage(){
 
-  const page=currentBook.pages[currentPage];
+let p=currentBook.pages[currentPage];
 
-  document.getElementById('pageTitle').value=page.title||'';
+photoX=p.photoX??50;photoY=p.photoY??50;photoScale=p.photoScale??1;photoRotation=p.photoRotation??0;
 
-  document.getElementById('pageText').value=page.text||'';
+document.getElementById('pageTitle').value=p.title||'';
 
-  const preview=document.getElementById('photoPreview');
+document.getElementById('pageText').value=p.text||'';
 
-  preview.style.display=page.photo?'block':'none';
+let img=document.getElementById('photoPreview');
 
-  preview.src=page.photo||'';
+img.src=p.photo||'';img.style.display=p.photo?'block':'none';
 
-  const player=document.getElementById('musicPlayer');
+img.classList.toggle('polaroid',!!p.polaroid);updatePhoto();
 
-  player.pause();
+let spotify=document.getElementById('spotifyPlayer');
 
-  player.style.display=page.music?'block':'none';
+spotify.style.display=p.spotify?'block':'none';spotify.src=p.spotify||'';
 
-  player.src=page.music||'';
+document.getElementById('spotifyUrl').value=p.spotify?'https://open.spotify.com/'+p.spotify.split('/embed/')[1]:'';
 
-  document.getElementById('pageCount').textContent=
-
-    (currentPage+1)+' / '+currentBook.pages.length;
+document.getElementById('pageCount').textContent=(currentPage+1)+' / '+currentBook.pages.length;
 
 }
 
-function previousPage(){
+function previousPage(){saveCurrentPage();if(currentPage>0){currentPage--;showPage()}}
 
-  saveCurrentPage();
+function nextPage(){saveCurrentPage();if(currentPage<currentBook.pages.length-1){currentPage++;showPage()}}
 
-  if(currentPage>0){
+function addPage(){saveCurrentPage();currentBook.pages.push(newPage());currentPage=currentBook.pages.length-1;saveBooks();showPage()}
 
-    currentPage--;
+function updatePhoto(){
 
-    showPage();
+let img=document.getElementById('photoPreview');
 
-  }
+img.style.left=photoX+'%';img.style.top=photoY+'%';
 
-}
-
-function nextPage(){
-
-  saveCurrentPage();
-
-  if(currentPage<currentBook.pages.length-1){
-
-    currentPage++;
-
-    showPage();
-
-  }
+img.style.transform=`translate(-50%,-50%) scale(${photoScale}) rotate(${photoRotation}deg)`;
 
 }
 
-function addPage(){
+function changeSize(n){photoScale=Math.max(.3,Math.min(3,photoScale*n));updatePhoto();saveCurrentPage()}
 
-  saveCurrentPage();
+function rotatePhoto(){photoRotation=(photoRotation+15)%360;updatePhoto();saveCurrentPage()}
 
-  currentBook.pages.push({title:'Yeni sayfa',text:'',photo:'',music:''});
+function togglePolaroid(){document.getElementById('photoPreview').classList.toggle('polaroid');saveCurrentPage()}
 
-  currentPage=currentBook.pages.length-1;
+function removePhoto(){
 
-  saveBooks();
+currentBook.pages[currentPage].photo='';
 
-  showPage();
+saveBooks();showPage();
 
 }
 
-function insertSticker(sticker){
+const photo=document.getElementById('photoPreview');
 
-  const field=document.getElementById('pageText');
+const stage=document.getElementById('photoStage');
 
-  const start=field.selectionStart;
+photo.addEventListener('pointerdown',e=>{
 
-  const end=field.selectionEnd;
-
-  field.value=field.value.slice(0,start)+sticker+field.value.slice(end);
-
-  field.focus();
-
-  field.selectionStart=field.selectionEnd=start+sticker.length;
-
-  saveCurrentPage();
-
-}document.getElementById('photoInput').addEventListener('change',function(e){
-
-  const file=e.target.files[0];
-
-  if(!file)return;
-
-  const reader=new FileReader();
-
-  reader.onload=function(){
-
-    const img=new Image();
-
-    img.onload=function(){
-
-      const canvas=document.createElement('canvas');
-
-      const scale=Math.min(1,1000/Math.max(img.width,img.height));
-
-      canvas.width=img.width*scale;
-
-      canvas.height=img.height*scale;
-
-      canvas.getContext('2d').drawImage(img,0,0,canvas.width,canvas.height);
-
-      const photo=canvas.toDataURL('image/jpeg',0.7);
-
-      currentBook.pages[currentPage].photo=photo;
-
-      saveBooks();
-
-      showPage();
-
-    };
-
-    img.src=reader.result;
-
-  };
-
-  reader.readAsDataURL(file);
+if(!currentBook)return;dragging=true;startX=e.clientX;startY=e.clientY;photo.setPointerCapture(e.pointerId);
 
 });
 
-document.getElementById('musicInput').addEventListener('change',function(e){
+photo.addEventListener('pointermove',e=>{
 
-  const file=e.target.files[0];
+if(!dragging)return;
 
-  if(!file)return;
+let r=stage.getBoundingClientRect();
 
-  if(file.size>1500000){
+photoX+=(e.clientX-startX)/r.width*100;
 
-    alert('Bu müzik dosyası biraz büyük. Lütfen 1,5 MB altında bir dosya seç.');
+photoY+=(e.clientY-startY)/r.height*100;
 
-    return;
+startX=e.clientX;startY=e.clientY;
 
-  }
-
-  const reader=new FileReader();
-
-  reader.onload=function(){
-
-    currentBook.pages[currentPage].music=reader.result;
-
-    try{
-
-      saveBooks();
-
-      showPage();
-
-    }catch(error){
-
-      currentBook.pages[currentPage].music='';
-
-      alert('Depolama alanı doldu. Daha küçük bir müzik dosyası dene.');
-
-    }
-
-  };
-
-  reader.readAsDataURL(file);
+photoX=Math.max(0,Math.min(100,photoX));photoY=Math.max(0,Math.min(100,photoY));updatePhoto();
 
 });
+
+photo.addEventListener('pointerup',()=>{dragging=false;saveCurrentPage()});
+
+document.getElementById('photoInput').addEventListener('change',e=>{
+
+let file=e.target.files[0];if(!file)return;
+
+let reader=new FileReader();
+
+reader.onload=()=>{
+
+let image=new Image();
+
+image.onload=()=>{
+
+let canvas=document.createElement('canvas');
+
+let scale=Math.min(1,1000/Math.max(image.width,image.height));
+
+canvas.width=image.width*scale;canvas.height=image.height*scale;
+
+canvas.getContext('2d').drawImage(image,0,0,canvas.width,canvas.height);
+
+currentBook.pages[currentPage].photo=canvas.toDataURL('image/jpeg',.7);
+
+photoX=50;photoY=50;photoScale=1;photoRotation=0;
+
+saveBooks();showPage();
+
+};
+
+image.src=reader.result;
+
+};
+
+reader.readAsDataURL(file);e.target.value='';
+
+});
+
+function addSpotify(){
+
+let value=document.getElementById('spotifyUrl').value.trim();
+
+let match=value.match(/spotify\.com\/(track|episode)\/([a-zA-Z0-9]+)/);
+
+if(!match)return alert('Spotify şarkı bağlantısını kontrol et.');
+
+currentBook.pages[currentPage].spotify=`https://open.spotify.com/embed/${match[1]}/${match[2]}`;
+
+saveBooks();showPage();
+
+}
 
 document.getElementById('pageTitle').addEventListener('input',saveCurrentPage);
 
